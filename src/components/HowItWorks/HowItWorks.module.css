@@ -1,0 +1,286 @@
+/* ── Section Shell ──────────────────────────────── */
+.section {
+  position: relative;
+  padding: 80px 0;
+  background: #070B14;
+  overflow: hidden;
+}
+
+/* Background orbs */
+.orb1 {
+  position: absolute;
+  top: -100px;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle, rgba(108, 99, 255, 0.08) 0%, transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+.orb2 {
+  position: absolute;
+  bottom: -100px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle, rgba(0, 212, 255, 0.07) 0%, transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ── Container ──────────────────────────────────── */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Section Header ─────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  background: rgba(108, 99, 255, 0.10);
+  border: 1px solid rgba(108, 99, 255, 0.25);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #A8A3FF;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 4.5vw, 54px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #F0F2FF;
+  margin: 0;
+}
+.gradientText {
+  background: linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.subtitle {
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.7;
+  color: #8B92B0;
+  max-width: 520px;
+  margin: 0;
+}
+
+/* ── Steps Row ──────────────────────────────────── */
+.stepsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+/* Wrapper holds card + arrow */
+.stepWrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 340px;
+}
+
+/* ── Step Card ──────────────────────────────────── */
+.card {
+  flex: 1;
+  background: rgba(13, 17, 32, 0.85);
+  border: 1px solid;
+  border-radius: 24px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 40px var(--glow), 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Step number badge */
+.stepNumber {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* Icon */
+.iconCircle {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin-bottom: 4px;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Title */
+.stepTitle {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Description */
+.stepDesc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #8B92B0;
+  margin: 0;
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 4px;
+}
+.tag {
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* ── Arrow ──────────────────────────────────────── */
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: rgba(255, 255, 255, 0.15);
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+/* ── Bottom Banner ──────────────────────────────── */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 36px;
+  background: rgba(108, 99, 255, 0.07);
+  border: 1px solid rgba(108, 99, 255, 0.20);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+}
+.bannerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bannerDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00E5A0;
+  box-shadow: 0 0 10px #00E5A0;
+  animation: pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1);    }
+  50%       { opacity: 0.6; transform: scale(0.8); }
+}
+.bannerText {
+  font-size: 15px;
+  font-weight: 500;
+  color: #8B92B0;
+}
+.bannerRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.bannerTime {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6C63FF, #00D4FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.bannerSub {
+  font-size: 12px;
+  color: #4A5068;
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 1024px) {
+  .stepsRow {
+    flex-direction: column;
+    gap: 0;
+  }
+  .stepWrapper {
+    flex-direction: column;
+    max-width: 480px;
+    width: 100%;
+  }
+  .arrow {
+    transform: rotate(90deg);
+    padding: 8px 0;
+  }
+  .banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  .bannerRight {
+    align-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .section { padding: 80px 0; }
+  .container { padding: 0 20px; gap: 44px; }
+  .card { padding: 28px 20px; }
+}
