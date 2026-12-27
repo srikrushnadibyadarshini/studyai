@@ -24,6 +24,7 @@
 /* ── Inner Container ────────────────────────────── */
 .container {
   max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
   padding: 0 40px;
   height: 70px;
@@ -180,7 +181,7 @@
 
 /* ── Mobile Menu ────────────────────────────────── */
 .mobileMenu {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 8px;
   padding: 20px 24px 28px;
@@ -191,6 +192,9 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
+  width: 100%;
+  max-height: calc(100vh - 70px);
+  overflow-y: auto;
 }
 .mobileOpen {
   opacity: 1;
@@ -262,10 +266,14 @@
 }
 
 /* ── Responsive ─────────────────────────────────── */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .navLinks  { display: none; }
   .ctaGroup  { display: none; }
   .hamburger { display: flex; }
   .mobileMenu { display: flex; }
+  .container { padding: 0 24px; gap: 16px; }
+}
+
+@media (max-width: 640px) {
   .container { padding: 0 20px; }
 }

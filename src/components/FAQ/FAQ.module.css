@@ -33,6 +33,7 @@
 /* ── Container ──────────────────────────────────── */
 .container {
   max-width: 860px;
+  width: 100%;
   margin: 0 auto;
   padding: 0 40px;
   display: flex;
@@ -143,6 +144,7 @@
 /* Question text */
 .questionText {
   flex: 1;
+  min-width: 0;
   font-size: 15px;
   font-weight: 600;
   color: #F0F2FF;

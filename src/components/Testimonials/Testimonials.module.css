@@ -22,6 +22,7 @@
 /* ── Container ──────────────────────────────────── */
 .container {
   max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
   padding: 0 40px;
   display: flex;
@@ -118,6 +119,8 @@
 /* ── Marquee ────────────────────────────────────── */
 .marqueeWrapper {
   position: relative;
+  width: 100%;
+  min-width: 0;
   overflow: hidden;
 }
 .fadeLeft {
@@ -296,6 +299,14 @@
     padding: 24px;
   }
   .statDivider { display: none; }
-  .statItem { flex: 1 1 40%; }
+  .statItem { flex: 1 1 40%; min-width: 0; text-align: center; }
   .card { width: 280px; }
+  .fadeLeft,
+  .fadeRight { width: 48px; }
+}
+
+@media (max-width: 480px) {
+  .card { width: 260px; padding: 20px; }
+  .fadeLeft,
+  .fadeRight { width: 28px; }
 }

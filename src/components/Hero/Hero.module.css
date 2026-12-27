@@ -80,10 +80,11 @@
 /* ── Layout ─────────────────────────────────────── */
 .container {
   max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
   padding: 0 40px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 60px;
   align-items: center;
   position: relative;
@@ -115,6 +116,8 @@
   display: flex;
   flex-direction: column;
   gap: 28px;
+  min-width: 0;
+  width: 100%;
 }
 
 /* Badge */
@@ -230,8 +233,9 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
-.avatars { display: flex; }
+.avatars { display: flex; flex-shrink: 0; padding-right: 8px; }
 .avatar {
   width: 28px; height: 28px;
   border-radius: 50%;
@@ -245,9 +249,8 @@
   gap: 6px;
   font-size: 13px;
   color: var(--ts);
-  margin-left: 12px;
 }
-.checkIcon { color: var(--green); font-size: 15px; }
+.checkIcon { color: var(--green); font-size: 15px; flex-shrink: 0; }
 
 /* Stats */
 .statsRow {
@@ -277,12 +280,17 @@
 }
 
 /* ── Right Column — Dashboard ───────────────────── */
-.right { position: relative;
-         width: 100%;
-         overflow: hidden; }
+.right {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
 
 .dashboard {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  text-align: left;
   background: rgba(13,17,32,0.85);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255,255,255,0.10);
@@ -295,7 +303,6 @@
   transform: perspective(1200px) rotateY(-6deg) rotateX(4deg);
   transition: transform 0.3s ease;
   will-change: transform;
-  max-width: 100%;
 }
 
 /* Browser Chrome */
@@ -319,6 +326,7 @@
   align-items: center;
   gap: 7px;
   flex: 1;
+  min-width: 0;
   justify-content: center;
   background: rgba(255,255,255,0.04);
   border: 1px solid var(--border);
@@ -326,18 +334,22 @@
   padding: 5px 12px;
   font-size: 12px;
   color: var(--tm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.chromeUrl svg { font-size: 14px; color: var(--violet); }
+.chromeUrl svg { font-size: 14px; color: var(--violet); flex-shrink: 0; }
 
 /* Top Bar */
 .dashTopBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 16px 20px;
   border-bottom: 1px solid var(--border);
 }
-.dashWelcome { display: flex; flex-direction: column; gap: 2px; }
+.dashWelcome { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .dashGreeting { font-size: 14px; font-weight: 600; color: var(--tp); }
 .dashSub      { font-size: 11px; color: var(--tm); }
 .dashUploadBtn {
@@ -351,6 +363,7 @@
   font-weight: 600;
   color: #fff;
   cursor: pointer;
+  flex-shrink: 0;
   box-shadow: 0 4px 16px rgba(108,99,255,0.35);
 }
 
@@ -394,10 +407,15 @@
 }
 .progressBar {
   flex: 1;
+  min-width: 40px;
   height: 3px;
   background: rgba(255,255,255,0.08);
   border-radius: 4px;
   overflow: hidden;
+}
+.fileProgress > span {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .progressFill {
   width: 68%;
@@ -422,11 +440,12 @@
 /* Output Cards Grid */
 .cardsGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   padding: 16px;
 }
 .outputCard {
+  min-width: 0;
   background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -560,7 +579,7 @@
 /* ── Responsive ─────────────────────────────────── */
 @media (max-width: 1024px) {
   .container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 60px;
     text-align: center;
   }
@@ -576,13 +595,36 @@
 }
 
 @media (max-width: 640px) {
-  .badge{max-width: 100%;width: auto;white-space: normal;text-align: center;justify-content: center;padding: 10px 14px;}
+  .badge {
+    max-width: 100%;
+    width: auto;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    padding: 10px 14px;
+  }
   .hero { padding: 100px 0 60px; }
-  .container { padding: 0 20px; gap: 44px; width: 100%; overflow: hidden; }
-  .statsRow { gap: 20px; flex-wrap: wrap; }
-  .ctaGroup { justify-content: center;flex-direction: column;width: 100%; }
+  .container { padding: 0 20px; gap: 44px; width: 100%; }
+  .trust { row-gap: 10px; }
+  .trustText { text-align: center; justify-content: center; }
+  .statsRow { gap: 20px; flex-wrap: wrap; width: 100%; }
+  .ctaGroup { justify-content: center; flex-direction: column; width: 100%; }
   .btnPrimary,
   .btnSecondary { padding: 13px 20px; font-size: 14px; width: 100%; justify-content: center; }
+  .dashTopBar { padding: 14px 16px; }
+  .dashActiveFile { padding: 12px 16px; gap: 10px; }
+  .dashFooter { padding: 12px 16px; gap: 8px; flex-wrap: wrap; }
   .cardsGrid { gap: 8px; padding: 12px; }
+  .outputCard { padding: 12px; }
   .dashboard { transform: none; border-radius: 16px; }
+}
+
+@media (max-width: 380px) {
+  .container { padding: 0 16px; }
+  .dashTopBar { padding: 12px 14px; gap: 8px; }
+  .dashGreeting { font-size: 13px; }
+  .dashUploadBtn { padding: 7px 10px; font-size: 11px; }
+  .dashActiveFile { padding: 10px 14px; }
+  .cardsGrid { gap: 8px; padding: 10px; }
+  .outputCard { padding: 10px; }
 }
